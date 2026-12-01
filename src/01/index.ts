@@ -5,23 +5,18 @@ export function syncReadFile(filename: string) {
   return result;
 }
 const input = syncReadFile("./input.txt").split("\n").map(Number);
-const thing = new Map<number, number>();
-console.log(input);
+const supplyIds = new Map<number, number>();
 for (const num of input) {
-  const num2 = thing.get(num);
-
-  if (num2 === undefined) {
-    thing.set(num, 1);
-  } else {
-    thing.set(num, num2 + 1);
-  }
+  const occurrences = supplyIds.get(num);
+  const newOccurrences = occurrences ? occurrences + 1 : 1;
+  supplyIds.set(num, newOccurrences);
 }
-const partA = [...thing.entries()]
+const partA = [...supplyIds.entries()]
   .sort((a: [number, number], b: [number, number]) => b[1] - a[1])
   .slice(0, 3)
   .reduce((a, b) => a * b[0], 1);
 
-const partB = [...thing.entries()]
+const partB = [...supplyIds.entries()]
   .sort((a: [number, number], b: [number, number]) => a[1] - b[1])
   .slice(0, 3)
   .reduce((a, b) => a * b[0], 1);
