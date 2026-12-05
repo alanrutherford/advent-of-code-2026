@@ -19,14 +19,14 @@ const chunkString = (str: string, size: number): string[] => {
 
 const compareChunks = (chunks: string[]) => {
   for (let i = 0; i < chunks[0]!.length; i++) {
-    let thing = [];
+    let chars = [];
     for (const chunk of chunks) {
-      thing.push(chunk.charAt(i));
+      chars.push(chunk.charAt(i));
     }
-    const charsUsed = new Set(thing);
+    const charsUsed = Array.from(new Set(chars));
     if (
-      Array.from(charsUsed).length !== 1 &&
-      (Array.from(charsUsed).length > 2 || !Array.from(charsUsed).includes("?"))
+      charsUsed.length !== 1 &&
+      (charsUsed.length > 2 || !charsUsed.includes("?"))
     ) {
       return false;
     }
